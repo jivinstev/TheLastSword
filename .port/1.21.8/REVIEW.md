@@ -15,9 +15,30 @@ tools/fork-port.py adds a `?` row for every item it finds unreviewed; it never c
 
 Migrated from the layer's .multiversion/targets/1.21.8/REVIEW.md by tools/fork-branches.py: the commit is a layer commit, mapped in MIGRATED.json.
 
-- reviewer: fresh agent (round 2026-11-18 review job TheLastSword@1.21.8_review, session https://claude.ai/code/session_01Cvm3m4Nmji2EaLNPQqLH1X, fresh context), not the fixer (the TLS-004 commit dbde2ab and the records 8c5c674 were the round's fixer); earlier rows by the 2026-11-01 (285b43f), 2026-10-31 (f391e87, 759a4dc), 2026-10-30, 2026-10-28, 2026-10-26 and 2026-10-21 reviewers
-- date: 2026-11-18
-- commit: 8c5c674
+- reviewer: fresh agent (round 2026-12-16 review job TheLastSword@1.21.8_review, session https://claude.ai/code/session_01Cvm3m4rhkqeM8HbfdBJA5p, fresh context), not the fixer (the cascade merges bc9de3b/5196cad/9ab56b7, the shared-library bump b2b6563 and the re-pin 768d3d1 were other workers); earlier rows by the 2026-11-18 (8c5c674), 2026-11-01 (285b43f), 2026-10-31 (f391e87, 759a4dc), 2026-10-30, 2026-10-28, 2026-10-26 and 2026-10-21 reviewers
+- date: 2026-12-16
+- commit: 768d3d1
+
+Re-review 2026-12-16 at 768d3d1 (keep-current round 2026-12-16, after the neoforge-1.21.1 merge (port_taken 6998eb6)
+cascaded through 1.21.4/1.21.5 by bc9de3b, 5196cad and 9ab56b7, the shared-library bump b2b6563 and the EpicCoreAPI
+re-pin 768d3d1). check-done added no `?` row and reported the record stale for 4 files since 8c5c674. git diff --stat
+8c5c674..768d3d1 -- src is empty, and the parent's src/ is unchanged between the old merge-base a797daf and the new one
+5196cad, so every per-file diff against the parent is the one reviewed at 8c5c674. The jar-relevant changes: (1)
+branch.properties/DEPS.md: net.eca:eca re-pinned from eca-1.1.9-fix-fix-mc1.21.8-r2 to -r3, substitute coordinate
+net.eca:eca:1.1.9-fix-fix-mc1.21.8, sha256 c6088149... = the ~/.m2 jar; the library's src diff r2..r3 is only
+EcaBossBarRenderer (an OverlayTexture import replacing the fully qualified name, and a comment, ECA-049): no behaviour
+or public member changed; 1.1.9-fix-fix still satisfies this mod's eca versionRange [1.1.9,). (2) build.gradle and
+settings.gradle drop the unused Progwml6, ModMaven and Architectury repositories, identical to the parent (no
+dependency resolves from them). (3) shared-renames.tsv gains additive rows (1.21.6 WorldVersion record accessors and
+GuiGraphics setTooltipForNextFrame, 1.21.5 ClickEvent/HoverEvent records, 1.21.4 SkinManager.getOrLoad Optional): no
+committed source has getCurrentVersion().getX(), a font-first renderTooltip/renderComponentTooltip, a ClickEvent/
+HoverEvent constructor or getOrLoad (the three this.renderTooltip(guiGraphics, mouseX, mouseY) calls are
+AbstractContainerScreen's and are not matched), so they change nothing here. port-ci.yml, README.md, COST.md,
+CHANGE-REVIEWS.md and the 1.21.4/1.21.5 records are records/CI only. renames.tsv, STUBS.json, REMERGE.json, drops and
+INVENTORY-CHECK.json unchanged since 8c5c674. Behaviour inventory (item 7): INVENTORY-CHECK.json 410 items, unaccounted
+0, and check-done reports no inventory reason. Every verdict stands (151 ok). Open outside this record: GATES.md
+predates these changes (the driver's re-gate) and the ECA 1.21.8 library pre-release is not done (DEPS.md). not-ok rows
+left: 0.
 
 Re-review 2026-11-18 at 8c5c674 (keep-current round 2026-11-18). check-done reported the record stale for 4 files since
 285b43f and added one `?` row (the accesstransformer.cfg resource group, filled below). git diff 285b43f..8c5c674 -- src is
