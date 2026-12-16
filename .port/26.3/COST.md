@@ -351,3 +351,13 @@
 - size: 441 Java files, 27 mixin classes; target Minecraft 26.3
 - attribution: each request is charged to one target at most, by the paths and target its own tool calls name (a request naming none keeps the label of the one before it in the same transcript; a subagent or loop worker starts from its prompt). Not in the total above: this checkout's shared/orchestration requests 2 (≈ $0.03), other targets' 6, outside this checkout 748. Records of concurrent targets add up.
 - window: requests from 2026-11-01T22:34:40.116Z to 2026-12-16T21:33:44.910Z (requests before it are not in this record)
+
+## fork-port.py run since 2026-12-16T21:33:44+00:00
+
+## Cost (recorded by tools/port-cost.py -- do not edit by hand)
+- **≈ $0.22** (estimated from tokens at list prices as of 2026-09-25) over 1 session(s): 0.0 h active, 0.0 h wall (2026-12-16T21:40Z to 2026-12-16T21:40Z)
+- price tier: top (3 req); effort: medium 3
+- tokens: output 1,075 (thinking 367), input 8, cache read 127,776, cache write 35,523 (5m 35,523 / 1h 0)
+- size: 441 Java files, 27 mixin classes; target Minecraft 26.3
+- attribution: each request is charged to one target at most, by the paths and target its own tool calls name (a request naming none keeps the label of the one before it in the same transcript; a subagent or loop worker starts from its prompt). Not in the total above: this checkout's shared/orchestration requests 0 (unpriced), other targets' 2, outside this checkout 59. Records of concurrent targets add up.
+- window: requests from 2026-12-16T21:33:44.911Z to 2026-12-16T21:40:19.468Z (requests before it are not in this record)

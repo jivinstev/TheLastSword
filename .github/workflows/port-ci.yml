@@ -168,17 +168,17 @@ jobs:
       - name: Software OpenGL for the client gate
         # Ubuntu's own archive only: a third-party apt source (Microsoft's answered 403) must not fail the step
         run: sudo find /etc/apt/sources.list.d -maxdepth 1 -type f ! -name 'ubuntu*' -exec mv {} {}.off \; && sudo apt-get update && sudo apt-get install -y xvfb mesa-utils libgl1-mesa-dri
-      - name: eca 1.1.9-mc26.3 from the eca-1.1.9-fix-fix-mc26.3-r3 release into mavenLocal (pinned by sha256)
+      - name: eca 1.1.9-fix-fix-mc26.3 from the eca-1.1.9-fix-fix-mc26.3-r4 release into mavenLocal (pinned by sha256)
         run: |
-          mkdir -p "$HOME/.m2/repository/net/eca/eca/1.1.9-mc26.3"
-          curl -fsSL -o "$HOME/.m2/repository/net/eca/eca/1.1.9-mc26.3/eca-1.1.9-mc26.3.jar" "https://github.com/jivinstev/EpicCoreAPI/releases/download/eca-1.1.9-fix-fix-mc26.3-r3/epic-core-api-1.1.9-fix-fix-mc26.3_mr.jar"
-          echo "8b5a0b5bafd75135c35fc09644ed0ab8fcffb689c6e7323e7e04e3072e7530ee  $HOME/.m2/repository/net/eca/eca/1.1.9-mc26.3/eca-1.1.9-mc26.3.jar" | sha256sum -c -
-          echo '<project><modelVersion>4.0.0</modelVersion><groupId>net.eca</groupId><artifactId>eca</artifactId><version>1.1.9-mc26.3</version><packaging>jar</packaging></project>' > "$HOME/.m2/repository/net/eca/eca/1.1.9-mc26.3/eca-1.1.9-mc26.3.pom"
-      - name: eca 1.1.9-mc26.3 -- the epic-core-api-1.1.9-fix-fix-mc26.3_cf.jar variant from the eca-1.1.9-fix-fix-mc26.3-r3 release instead (pinned by sha256)
+          mkdir -p "$HOME/.m2/repository/net/eca/eca/1.1.9-fix-fix-mc26.3"
+          curl -fsSL -o "$HOME/.m2/repository/net/eca/eca/1.1.9-fix-fix-mc26.3/eca-1.1.9-fix-fix-mc26.3.jar" "https://github.com/jivinstev/EpicCoreAPI/releases/download/eca-1.1.9-fix-fix-mc26.3-r4/epic-core-api-1.1.9-fix-fix-mc26.3_mr.jar"
+          echo "6d88318ff04bc3fa2e2b1cc35b6620c086a733f56d17f6dfcaf2758e9f949ea9  $HOME/.m2/repository/net/eca/eca/1.1.9-fix-fix-mc26.3/eca-1.1.9-fix-fix-mc26.3.jar" | sha256sum -c -
+          echo '<project><modelVersion>4.0.0</modelVersion><groupId>net.eca</groupId><artifactId>eca</artifactId><version>1.1.9-fix-fix-mc26.3</version><packaging>jar</packaging></project>' > "$HOME/.m2/repository/net/eca/eca/1.1.9-fix-fix-mc26.3/eca-1.1.9-fix-fix-mc26.3.pom"
+      - name: eca 1.1.9-fix-fix-mc26.3 -- the epic-core-api-1.1.9-fix-fix-mc26.3_cf.jar variant from the eca-1.1.9-fix-fix-mc26.3-r4 release instead (pinned by sha256)
         if: matrix.variant == 'cf'
         run: |
-          curl -fsSL "https://github.com/jivinstev/EpicCoreAPI/releases/download/eca-1.1.9-fix-fix-mc26.3-r3/epic-core-api-1.1.9-fix-fix-mc26.3_cf.jar" -o "$HOME/.m2/repository/net/eca/eca/1.1.9-mc26.3/eca-1.1.9-mc26.3.jar"
-          echo "01ac769b40518fc7017b45037b5815a5ba15f104bfc84540f3e904c60b03970d  $HOME/.m2/repository/net/eca/eca/1.1.9-mc26.3/eca-1.1.9-mc26.3.jar" | sha256sum -c -
+          curl -fsSL "https://github.com/jivinstev/EpicCoreAPI/releases/download/eca-1.1.9-fix-fix-mc26.3-r4/epic-core-api-1.1.9-fix-fix-mc26.3_cf.jar" -o "$HOME/.m2/repository/net/eca/eca/1.1.9-fix-fix-mc26.3/eca-1.1.9-fix-fix-mc26.3.jar"
+          echo "73791479ea8255c9e460c3faf7b9612df880fa936dfc5dacc055db1eacd61b7a  $HOME/.m2/repository/net/eca/eca/1.1.9-fix-fix-mc26.3/eca-1.1.9-fix-fix-mc26.3.jar" | sha256sum -c -
       - name: Dependent gate -- candidate dependency jars instead of the pinned ones (dep_override)
         if: ${{ inputs.dep_override }}
         env:
