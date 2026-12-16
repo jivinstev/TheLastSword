@@ -55,6 +55,7 @@ version because no gate judges it. The fork-versions skill's step 11 turns them 
 - changed: `src/main/java/net/the_last_sword/network/OpenLastEndScrollPacket.java`
 - changed: `src/main/java/net/the_last_sword/raid/DragonCultRaid.java`
 - changed: `src/main/java/net/the_last_sword/util/EntityUtil.java`
+- resources: `src/main/resources/META-INF/accesstransformer.cfg @a3fcd1151711`
 - resources: `src/main/resources/assets/minecraft/atlases @e66ec7b7f42f`
 - resources: `src/main/resources/assets/the_last_sword/textures @7489737e10a3`
 - resources: `src/main/resources/data/the_last_sword/advancement @5cecdb4778ac`

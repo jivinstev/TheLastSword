@@ -246,6 +246,31 @@ public final class LegacyGl {
         draw(mesh, shader, current(), target != null ? target : Minecraft.getInstance().gameRenderer.mainRenderTarget());
     }
 
+    // ---- output override -----------------------------------------------------------------------------------------
+    // 26.3 removed RenderSystem.outputColorTextureOverride / outputDepthTextureOverride, which 1.21.6-26.2's
+    // PictureInPictureRenderer.prepare set around renderToTexture so immediate draws landed in its texture. The fork layer
+    // keeps its own: while set (PictureInPictureRendererMixin, around renderToTexture), a draw this layer would make into
+    // the main target goes to these views instead.
+    private static GpuTextureView outputColor, outputDepth;
+
+    /** Sets the output override (null colour: none); returns the previous one, {colour, depth}, for {@link #setOutput}. */
+    public static GpuTextureView[] setOutput(GpuTextureView colour, GpuTextureView depth) {
+        GpuTextureView[] prior = {outputColor, outputDepth};
+        outputColor = colour;
+        outputDepth = colour == null ? null : depth;
+        return prior;
+    }
+
+    /** The colour view a draw into the main target uses now (the override when set). */
+    public static GpuTextureView mainColorView() {
+        return outputColor != null ? outputColor : Minecraft.getInstance().gameRenderer.mainRenderTarget().getColorTextureView();
+    }
+
+    /** The depth view a draw into the main target uses now (the override's when set; null: no depth). */
+    public static GpuTextureView mainDepthView() {
+        return outputColor != null ? outputDepth : Minecraft.getInstance().gameRenderer.mainRenderTarget().getDepthTextureView();
+    }
+
     /**
      * The current shader and state, drawn INTO a render pass that is already open (it stays open): an in-pass
      * {@code RenderLevelStageEvent}'s {@code getRenderPass()}, or one vanilla opened on an offscreen texture (26.3's GUI
@@ -296,6 +321,28 @@ public final class LegacyGl {
         return main == null ? GpuFormat.RGBA8_UNORM : main.getFormat();
     }
 
+    /** 26.2: a vanilla type's immediate draw of {@code mesh} (closed here) through its prepared state -- RenderType.prepare(),
+     *  or a copy of it with another pipeline -- uploaded as {@link #draw} uploads it (26.2 has no RenderType.draw).
+     *  26.3 (CATALOG §V101): {@code drawFromBuffer(info, pass)} draws into a pass, so this opens one, as
+     *  {@code MultiBufferSource}'s vanilla path does, on the main target's views or the output override's (no depth view
+     *  when it has none). No pass may be open. */
+    public static void drawPrepared(PreparedRenderType prepared, MeshData mesh) {
+        try (MeshData m = mesh) {
+            GpuTextureView colorView = mainColorView();
+            if (colorView == null) {
+                return;
+            }
+            GpuTextureView depthView = mainDepthView();   // null: the target has no depth
+            Uploaded up = Uploaded.of(m);
+            net.minecraft.client.renderer.StagedVertexBuffer.ExecuteInfo info = new net.minecraft.client.renderer.StagedVertexBuffer.ExecuteInfo(
+                    up.vertices().buffer(), up.indices(), up.indexType(), 0, 0, up.indexCount(), m.drawState().primitiveTopology());
+            try (RenderPass pass = RenderSystem.getDevice().createCommandEncoder().createRenderPass(
+                    () -> "mv prepared draw", colorView, Optional.empty(), depthView, OptionalDouble.empty())) {
+                prepared.drawFromBuffer(info, pass);
+            }
+        }
+    }
+
     // ---- state as a value -------------------------------------------------------------------------------------
     /** One draw's fixed-function state: what a pipeline bakes in. Part of the pipeline cache key. {@code depth} null is
      *  1.21.11's NO_DEPTH_TEST (the depth test disabled). */
@@ -336,7 +383,7 @@ public final class LegacyGl {
      * {@link LegacyRenderType#setupRenderState} loads the type's shader and state here so {@link #drawWithShader} does
      * too, into the type's output target; {@link LegacyRenderType#clearRenderState} restores the state and the shader it
      * replaced. Only a shader object this layer draws with (a {@link ShaderInstance} or a {@link Vanilla}) is loaded: a type
-     * with no shader state of its own keeps the one {@code setShader} set, as 1.21.4's did. As the shared 1.21.5-1.21.10 copies do.
+     * with no shader state of its own keeps the one {@code setShader} set, as 1.21.4's did.
      */
     static Saved load(Object owner, Key key, Object shaderObj, RenderTarget into) {
         Saved s = new Saved(owner, blend, blendFunction, depthTest, depthFunction, depthWrite, writeColor, writeAlpha, cull,
@@ -555,7 +602,12 @@ public final class LegacyGl {
             mesh.close();
             return;
         }
-        // 26.3 has no output override: the target's own views (no depth view when it has no depth)
+        // 26.3 has no vanilla output override: the target's own views (no depth view when it has no depth), or the fork
+        // layer's override for the main target (see setOutput)
+        if (outputColor != null && target == Minecraft.getInstance().gameRenderer.mainRenderTarget()) {
+            draw(mesh, shaderObj, key, outputColor, outputDepth, null, outputColor.texture().getFormat());
+            return;
+        }
         draw(mesh, shaderObj, key, target.getColorTextureView(), target.getDepthTextureView(), null, colorTexture.getFormat());
     }
 

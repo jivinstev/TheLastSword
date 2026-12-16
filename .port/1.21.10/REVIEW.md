@@ -13,9 +13,49 @@ reviewer may add `missing` (a file that should exist) and `shared` (a shared hel
 the reviewing agent, distinct from the fixer; `commit` is the commit reviewed (`git rev-parse --short HEAD`).
 tools/fork-port.py adds a `?` row for every item it finds unreviewed; it never changes a verdict.
 
-- reviewer: fresh agent 1.21.10 reviewer (keep-current round 2026-11-01, step 4; a subagent of session_01Cvm3m4arGt8omz6e5VgPwC, started for this review only), not the fixer; earlier rows by the 2026-10-31 reviewer (session_01Cvm3m46AMaEb178kx8kgfg, at e2b6935), the 2026-10-30 reviewer (session_01Cvm3m5qHxFwKkCQPUvKFUW, at be414c7), the 2026-10-28 reviewer (session_01Cvm3m6SAgwsKPw2mAYeD4t), the 2026-10-27 reviewer (session_01VJgb4LVyGz8nnExPrEfzbZ, full review at 54b6803) and its re-checker (at 66e0e64)
-- date: 2026-11-01
-- commit: 7e2a06c
+- reviewer: fresh agent (round 2026-12-16 review job TheLastSword@1.21.10_review, a fresh subagent context under the round session https://claude.ai/code/session_01Cvm3m4rhkqeM8HbfdBJA5p), not the fixer (the shared library 196a9c05, the cascade 41931739, the ECA re-pin 681e2289 and the 1.21.8 TLS-004 AT prune dbde2ab4 were other workers); earlier rows by the 2026-11-18 reviewer (session_01Cvm3m4Nmji2EaLNPQqLH1X, at 6d57d038), the 2026-11-01 reviewer (session_01Cvm3m4arGt8omz6e5VgPwC, at 7e2a06c), the 2026-10-31 reviewer (session_01Cvm3m46AMaEb178kx8kgfg, at e2b6935), the 2026-10-30 reviewer (session_01Cvm3m5qHxFwKkCQPUvKFUW, at be414c7), the 2026-10-28 reviewer (session_01Cvm3m6SAgwsKPw2mAYeD4t), the 2026-10-27 reviewer (session_01VJgb4LVyGz8nnExPrEfzbZ, full review at 54b6803) and its re-checker (at 66e0e64)
+- date: 2026-12-16
+- commit: 681e2289
+
+Re-review 2026-12-16 at 681e2289 (keep-current round 2026-12-16: shared library at mc-mod-version-upgrade 69acd34
+(196a9c05), cascade of neoforge-1.21.8 9ab56b72 (41931739, carrying neoforge-1.21.1 6998eb69: port_taken c9652aa -> 6998eb69),
+ECA re-pin r3 -> r4 681e2289; merge-base 9ab56b72 with neoforge-1.21.8). check-done added no `?` row and reported the record
+stale for 5 files since 6d57d038. git diff 6d57d038..681e2289 -- src touches only META-INF/accesstransformer.cfg: the 13 lines
+TLS-004 (dbde2ab4, at 1.21.8) pruned arrive by the cascade, and the file is now identical to the parent's at the merge-base, so
+it asks for no row. Checked against this target's neoforge-21.10.64 jar (javap): none of the 13 targets exists here either
+(actuallyHurt/dropAllDeathLoot take a ServerLevel first since 1.21.2 -- TheLastEndEntity, TheLastEndSwordWraithEntity and
+LivingEntityMixin already use that form; Entity.feetBlockState, MobEffect.initClient, ClientLevel.partEntities and
+EntitySelector.predicate are absent; CompiledShaderProgram is gone), so no access changes and no behaviour changes. renames.tsv,
+STUBS.json, REMERGE.json, moves.generated.tsv, shared-helpers.txt and every resource group are unchanged, so every row's
+verdict was re-read and stands (the WraithFaction/WraithSummonManager rows still apply: both still differ from the parent,
+TEST-ITEMS.md only stopped listing them). The other changed files are not row items: build.gradle and settings.gradle (the
+1.21.1 head's 491454b1 drops the unused Progwml6, ModMaven and Architectury repositories; no dependency resolves from them),
+branch.properties (port_taken; library pin and port_jar net.eca:eca -> eca-1.1.9-fix-fix-mc1.21.10-r4, sha256 12488211...,
+= the ~/.m2 net/eca/eca/1.1.9-fix-fix-mc1.21.10 jar; substitute coordinate 1.1.9-mc1.21.10 -> 1.1.9-fix-fix-mc1.21.10, the
+release tag's version), DEPS.md (same re-pin), shared-renames.tsv (new shared rows for 1.21.4/1.21.5/1.21.8/1.21.10; port-time
+rules, no src here changes with them), TEST-ITEMS.md, COST.md, the CI workflow (kit v67 -> v112, ECA r4 jar and sha256),
+README and the other versions' records. ECA r3..r4 changes in src only EcaBossBarRenderer: OverlayTexture imported instead of
+fully qualified and a comment (ECA-049; the ECA-049 UV1 fill itself was already in r3's 1.21.10 vertex block) -- no API this
+mod calls changes and no behaviour changes. GATES.md predates these commits (check-done: gate record stale; the driver's
+re-gate) and DEPS.md's library pre-release item is the driver's. Behaviour inventory: INVENTORY-CHECK.json 410 items,
+unaccounted [] -- every hook item accounted for. not-ok rows left: 0.
+
+Re-review 2026-11-18 at 6d57d038 (keep-current round 2026-11-18: shared library at 53b77ff (281ae1bd), cascade of
+neoforge-1.21.8 91f467b (2a5a6c2d, carrying neoforge-1.21.1 c9652aa: port_taken 72c6120 -> c9652aa), ECA re-pin 5beff15a, CI
+6d57d038; merge-base 91f467b with neoforge-1.21.8). check-done added no `?` row and reported the record stale for 2 files
+since 7e2a06c. git diff 7e2a06c..6d57d038 -- src is empty, and renames.tsv, STUBS.json, REMERGE.json, moves.generated.tsv,
+shared-helpers.txt and every resource group are unchanged, so every row's verdict was re-read and stands. The changed files
+are not row items: branch.properties (port_taken; net.eca:eca port_jar eca-1.1.9-fix-fix-mc1.21.10-r2 -> -r3, sha256
+0b1b1fd7..., = the ~/.m2 net/eca/eca/1.1.9-mc1.21.10 jar; library pin line r2), DEPS.md (same re-pin), shared-renames.tsv
+(header comment only), the CI workflow (kit v64 -> v67, ECA r3 jars and sha256), README, the 1.21.4/1.21.5/1.21.8 records.
+ECA r2..r3 changes in src only EcaBossBarRenderer (a dependent's own LegacyRenderType copy -- this mod's
+TheLastEndRenderTypes BOSS_BAR, used by TestEntityExtension -- now drawn through the copy's own draw instead of ECA's
+LegacyGl; vanilla types with their pipeline and a zero model offset at 1.21.9+), GameRendererPostLevelMixin (a non-ECA
+skybox type drawn through RenderType.draw), an ItemStacks javadoc and four AT lines for it (ECA-035); no API this mod calls
+changes, and the boss bar change is the ECA-035 fix for exactly this mod's case. GATES.md predates these commits
+(check-done: gate record stale, so the r3 boss bar path is not gated here; the driver's re-gate) and DEPS.md's library
+pre-release item is the driver's. Behaviour inventory: INVENTORY-CHECK.json 410 items, unaccounted [] -- every hook item
+accounted for. not-ok rows left: 0.
 
 Fresh review 2026-11-01 at 7e2a06c (keep-current round: the authors' TLS-061 change, 1.21.1 e1d74cb / 72c6120, cascaded
 1.21.4 -> 1.21.5 -> 1.21.8 -> 1.21.10 -- f07ead5, d437717, 7e2a06c -- with the ECA re-pin 541bc36 and CI e02cebf;
