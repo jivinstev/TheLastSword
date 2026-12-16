@@ -70,3 +70,7 @@ commit_current). Written by the keep-current round driver; a union record.
 | `playtests/14-zero-use-swords.playtest` | - | 674641c8100d4a29102e33b110093f19cd8d55bf | ok | jivinstev/TheLastSword 1.21.4, round 2026-11-01 |
 | `src/main/java/net/the_last_sword/item/TheLastEndSwordItems.java` | a3784918b8e92210b1e49f11f2b284c09929f1a8 | 09837c08a8acefbd84f4c1b3bcbcc8e42c41bf82 | ok | jivinstev/TheLastSword 1.21.4, round 2026-11-01 |
 | `.port/1.21.4/branch.properties` | f938e58a9f4bbc12e9106dae00539c2b5b4f6a9f | de1106b8a698f35eed5a1a1347e7d7e13de829c1 | ok | jivinstev/TheLastSword 1.21.4, round 2026-11-18 |
+| `.port/1.21.4/branch.properties` | de1106b8a698f35eed5a1a1347e7d7e13de829c1 | 2483260c7a8256bf0536f18398f71fc5ce1d1753 | ok | jivinstev/TheLastSword 1.21.4, round 2026-12-16 |
+| `.port/1.21.4/shared-renames.tsv` | 393092e3f134550e994da382e67fbd70567db255 | 72e66354240de8297cd6544a549fc8e40807e89b | ok | jivinstev/TheLastSword 1.21.4, round 2026-12-16 |
+| `build.gradle` | 3a1c8680e7cb4500614ee9534f5cc2ce372965ee | 4d0a8b236c0faf056f363e0eecc64e2b92975eee | ok | jivinstev/TheLastSword 1.21.4, round 2026-12-16 |
+| `settings.gradle` | a63a06c14e99bbee75c0e22e58156222d669b369 | f6890423ec5bb837f701dd4b2b3182733a138516 | ok | jivinstev/TheLastSword 1.21.4, round 2026-12-16 |
