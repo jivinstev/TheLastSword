@@ -52,7 +52,6 @@ version because no gate judges it. The fork-versions skill's step 11 turns them 
 - changed: `src/main/java/net/the_last_sword/client/model/ThePastShadowOfTheQueenModel.java` (client)
 - changed: `src/main/java/net/the_last_sword/client/overlay/DragonArmorOverlay.java` (client)
 - changed: `src/main/java/net/the_last_sword/client/overlay/JustifiedDefenceOverlay.java` (client)
-- changed: `src/main/java/net/the_last_sword/client/overlay/PresentWorldAnchorHealthOverlay.java` (client)
 - changed: `src/main/java/net/the_last_sword/client/renderer/DangerousSkillPreviewRenderer.java` (client)
 - changed: `src/main/java/net/the_last_sword/client/renderer/DragonArmorRenderer.java` (client)
 - changed: `src/main/java/net/the_last_sword/client/renderer/DragonCrystalEnchantingTableDisplayItemRenderer.java` (client)
@@ -77,7 +76,6 @@ version because no gate judges it. The fork-versions skill's step 11 turns them 
 - changed: `src/main/java/net/the_last_sword/compat/cataclysm/CataclysmMedals.java`
 - changed: `src/main/java/net/the_last_sword/compat/jade/HealBanElement.java` (client)
 - changed: `src/main/java/net/the_last_sword/compat/jade/JustifiedDefenceElement.java` (client)
-- changed: `src/main/java/net/the_last_sword/compat/jei/DragonCrystalSmithingCategory.java` (client)
 - changed: `src/main/java/net/the_last_sword/compat/lucky_block/LuckModifierCraftingRecipe.java`
 - changed: `src/main/java/net/the_last_sword/compat/lucky_block/TheLastEndLuckyBlock.java`
 - changed: `src/main/java/net/the_last_sword/compat/lucky_block/TheLastEndLuckyBlockDisplayItem.java`
