@@ -1528,7 +1528,7 @@
       "severity": "S1",
       "source": "review",
       "status": {
-        "26.3": "open"
+        "26.3": "fixed@994f6511c6842f25a9a3adc45751d4d7c6ce6889"
       },
       "title": "26.3: the Curios bump D10 (curios-neoforge-17.0.1+26.3) requires NeoForge 26.3.0.97+, but the branch builds and runs 26.3.0.76, so FML refuses to start and Gate B fails"
     }
