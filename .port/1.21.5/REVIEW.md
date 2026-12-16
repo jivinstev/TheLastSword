@@ -15,9 +15,9 @@ tools/fork-port.py adds a `?` row for every item it finds unreviewed; it never c
 
 Migrated from the layer's .multiversion/targets/1.21.5/REVIEW.md by tools/fork-branches.py: the commit is a layer commit, mapped in MIGRATED.json.
 
-- reviewer: fresh agent (round 2026-11-18 review job TheLastSword@1.21.5_review, session https://claude.ai/code/session_01Cvm3m4Nmji2EaLNPQqLH1X, fresh context), not the fixer (the cascade 32d817c9, the ECA re-pin 5f0e67cb and CI 64563ae3 were other workers)
-- date: 2026-11-18
-- commit: 64563ae3
+- reviewer: fresh agent (round 2026-12-16 review job TheLastSword@1.21.5_review, session https://claude.ai/code/session_01Cvm3m4rhkqeM8HbfdBJA5p, fresh context), not the fixer (the shared library b6b69c45, the cascade 5196cadf and the ECA re-pin 56efd92f were other workers)
+- date: 2026-12-16
+- commit: 56efd92f
 
 Whole fresh review at 34284f6 (keep-current 2026-10-21): every row below re-judged against the current tree and the parent
 neoforge-1.21.4 at the merge-base 9e453e1 (git diff 9e453e1..34284f6), including this round's head cascade (port_taken
@@ -119,6 +119,24 @@ no API this mod calls changes, and its boss bars (TheLastEndRenderTypes/DreamSak
 re-gate) and DEPS.md's library pre-release item is the driver's. Behaviour inventory: INVENTORY-CHECK.json unaccounted []
 (410 items: 310 same, 63 moved, 8 changed, 29 dropped; its note asks for an INVENTORY.json rebuild, bookkeeping). not-ok
 rows left: 0.
+
+Re-review 2026-12-16 at 56efd92f (keep-current round 2026-12-16: shared library at 69acd34 (b6b69c45), cascade of
+neoforge-1.21.4 fa2ac7c5 (5196cadf, carrying neoforge-1.21.1 6998eb69: port_taken c9652aa -> 6998eb69), ECA re-pin
+56efd92f). check-done added no `?` row and reported the record stale for 4 files since 64563ae3. git diff 64563ae3..56efd92f
+-- src is empty, and renames.tsv, STUBS.json, REMERGE.json, moves/shared-helpers and every resource group are unchanged, so
+every row's verdict was re-read and stands. The changed jar-relevant files are not row items: branch.properties (port_taken;
+net.eca:eca substitute 1.1.9-mc1.21.5 -> 1.1.9-fix-fix-mc1.21.5, port_jar -r2 -> eca-1.1.9-fix-fix-mc1.21.5-r3, sha256
+3985a89e..., = the ~/.m2 net/eca/eca/1.1.9-fix-fix-mc1.21.5 jar); ECA 0286a86..a638ae9 changes in src only
+EcaBossBarRenderer (an OverlayTexture import replacing the fully-qualified name, a comment), no behaviour and no API this
+mod calls. shared-renames.tsv gains the 1.21.5 ClickEvent/HoverEvent rows and the 1.21.4 SkinManager.getOrLoad row, none
+of which matches a committed source here (no `new ClickEvent(`/`new HoverEvent(`/getOrLoad in src). build.gradle and
+settings.gradle drop the unused Progwml6, ModMaven and Architectury repositories (neoforge-1.21.1 491454b1): every
+dependency resolves from cursemaven, mavenLocal/the port_jar or the NeoForge maven, so nothing they served is lost.
+Other files are records (DEPS.md, COST.md, README, the CI workflow, the 1.21.4 records). GATES.md predates these commits
+(check-done: gate record stale; the driver's re-gate) and DEPS.md's library pre-release item is the driver's. Behaviour
+inventory: INVENTORY-CHECK.json unaccounted [] (410 items: 310 same, 63 moved, 8 changed, 29 dropped; dropped are the
+ProjectE / Iron's Spells compat with no NeoForge 1.21.5 build, decision-recorded; moved/changed covered by item rows or
+STUBS.json). not-ok rows left: 0.
 
 | kind | file | verdict | note |
 |---|---|---|---|
