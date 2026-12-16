@@ -75,8 +75,6 @@ version because no gate judges it. The fork-versions skill's step 11 turns them 
 - changed: `src/main/java/net/the_last_sword/mixin/LivingEntityRendererMixin.java` (mixin, client)
 - changed: `src/main/java/net/the_last_sword/mixin/ScreenEffectRendererMixin.java` (mixin, client)
 - changed: `src/main/java/net/the_last_sword/network/SetWraithAppearancePacket.java`
-- changed: `src/main/java/net/the_last_sword/summon/WraithFaction.java`
-- changed: `src/main/java/net/the_last_sword/summon/WraithSummonManager.java`
 - changed: `src/main/java/net/the_last_sword/test/TestEntity.java`
 - changed: `src/main/java/net/the_last_sword/test/UltraTestSwordItem.java` (client)
 - changed: `src/main/java/net/the_last_sword/util/ParticleUtil.java`
